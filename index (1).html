@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marpalli Ramakrishna | Full Stack Developer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0a0f1e;color:#e2e8f0;font-family:sans-serif;overflow-x:hidden;}
+nav{background:#0d1426;border-bottom:0.5px solid #1e3a5f;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+.logo{font-size:18px;font-weight:500;color:#60a5fa;}
+.nav-links{display:flex;gap:20px;}
+.nav-links a{font-size:13px;color:#94a3b8;text-decoration:none;cursor:pointer;transition:color 0.2s;padding:6px 0;}
+.nav-links a:hover{color:#60a5fa;}
+.hero{padding:80px 24px 60px;text-align:center;border-bottom:0.5px solid #1e3a5f;}
+.avatar{width:80px;height:80px;border-radius:50%;background:#1e3a5f;border:2px solid #378ADD;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500;color:#85b7eb;margin:0 auto 20px;}
+.hero h1{font-size:28px;font-weight:500;color:#e2e8f0;margin-bottom:8px;}
+.hero .role{font-size:15px;color:#60a5fa;margin-bottom:16px;}
+.hero p{font-size:14px;color:#94a3b8;max-width:480px;margin:0 auto 28px;line-height:1.7;}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn{padding:10px 20px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all 0.2s;text-decoration:none;display:inline-block;}
+.btn-primary{background:#185FA5;color:#e2e8f0;}
+.btn-primary:hover{background:#378ADD;}
+.btn-outline{background:transparent;color:#60a5fa;border:0.5px solid #185FA5;cursor:pointer;}
+.btn-outline:hover{background:#1e3a5f;}
+section{padding:48px 24px;border-bottom:0.5px solid #1e3a5f;max-width:800px;margin:0 auto;}
+.sec-title{font-size:11px;font-weight:500;color:#378ADD;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.sec-heading{font-size:20px;font-weight:500;color:#e2e8f0;margin-bottom:24px;}
+.about-text{font-size:14px;color:#94a3b8;line-height:1.8;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+.skill-chip{background:#0d1426;border:0.5px solid #1e3a5f;border-radius:8px;padding:10px 14px;font-size:13px;color:#85b7eb;display:flex;align-items:center;gap:8px;}
+.skill-dot{width:6px;height:6px;border-radius:50%;background:#378ADD;flex-shrink:0;}
+.project-card{background:#0d1426;border:0.5px solid #1e3a5f;border-radius:12px;padding:20px;margin-bottom:16px;transition:border-color 0.2s;}
+.project-card:hover{border-color:#378ADD;}
+.project-title{font-size:16px;font-weight:500;color:#e2e8f0;margin-bottom:8px;}
+.project-desc{font-size:13px;color:#94a3b8;line-height:1.7;margin-bottom:14px;}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;}
+.tag{background:#1e3a5f;color:#85b7eb;font-size:11px;padding:4px 10px;border-radius:6px;}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;}
+.contact-card{background:#0d1426;border:0.5px solid #1e3a5f;border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:border-color 0.2s,background 0.2s;user-select:none;}
+.contact-card:hover{border-color:#378ADD;}
+.contact-card.open{border-color:#378ADD;background:#0d1e3a;}
+.contact-icon-wrap{width:44px;height:44px;border-radius:10px;background:#1e3a5f;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;transition:background 0.2s;}
+.contact-card.open .contact-icon-wrap{background:#185FA5;}
+.contact-label{font-size:12px;color:#60a5fa;font-weight:500;}
+.contact-detail{max-height:0;overflow:hidden;transition:max-height 0.35s ease,opacity 0.3s ease;opacity:0;}
+.contact-detail.show{max-height:80px;opacity:1;}
+.contact-val{font-size:11px;color:#94a3b8;margin-top:8px;word-break:break-all;line-height:1.5;}
+.contact-hint{font-size:10px;color:#60a5fa;margin-top:5px;}
+.ic{width:18px;height:18px;fill:none;stroke:#60a5fa;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.popup-anim{opacity:0;transform:translateY(32px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.popup-anim.visible{opacity:1;transform:translateY(0);}
+.gitlab-badge{display:inline-flex;align-items:center;gap:6px;background:#1e3a5f;border:0.5px solid #378ADD;border-radius:6px;padding:4px 10px;font-size:11px;color:#85b7eb;margin-bottom:16px;}
+footer{padding:24px;text-align:center;font-size:12px;color:#475569;}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">MR</span>
+  <div class="nav-links">
+    <a onclick="goTo('about')">About</a>
+    <a onclick="goTo('skills')">Skills</a>
+    <a onclick="goTo('projects')">Projects</a>
+    <a onclick="goTo('contact')">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="avatar">MR</div>
+  <h1>Marpalli Ramakrishna</h1>
+  <div class="role">Full Stack Developer</div>
+  <p>Passionate about building scalable web applications and creating meaningful digital experiences with modern technologies.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://github.com/thekrish5656" target="_blank">View GitHub</a>
+    <button class="btn btn-outline" onclick="goTo('contact')">Contact me</button>
+  </div>
+</div>
+
+<section id="about" class="popup-anim">
+  <div class="sec-title">Who I am</div>
+  <div class="sec-heading">About me</div>
+  <p class="about-text">I am a Full Stack Developer with expertise in the JavaScript ecosystem. I love building end-to-end web solutions — from crafting clean, responsive UIs to designing robust backend APIs. I follow Agile &amp; Scrum methodologies and believe in writing maintainable, well-documented code. Currently working on impactful projects that combine technology with real-world problems.</p>
+</section>
+
+<section id="skills" class="popup-anim">
+  <div class="sec-title">What I know</div>
+  <div class="sec-heading">Skills &amp; technologies</div>
+  <div class="gitlab-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="#e24329"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51a.42.42 0 0 1 .11-.18.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"/></svg>
+    GitLab CI/CD Actions
+  </div>
+  <div class="skills-grid">
+    <div class="skill-chip"><span class="skill-dot"></span>HTML / CSS</div>
+    <div class="skill-chip"><span class="skill-dot"></span>JavaScript</div>
+    <div class="skill-chip"><span class="skill-dot"></span>React.js</div>
+    <div class="skill-chip"><span class="skill-dot"></span>Node.js</div>
+    <div class="skill-chip"><span class="skill-dot"></span>SQL</div>
+    <div class="skill-chip"><span class="skill-dot"></span>Bootstrap</div>
+    <div class="skill-chip"><span class="skill-dot"></span>Python</div>
+    <div class="skill-chip"><span class="skill-dot"></span>GitLab CI/CD</div>
+    <div class="skill-chip"><span class="skill-dot"></span>Agile / Scrum</div>
+    <div class="skill-chip"><span class="skill-dot"></span>Full Stack Dev</div>
+  </div>
+</section>
+
+<section id="projects" class="popup-anim">
+  <div class="sec-title">What I built</div>
+  <div class="sec-heading">Projects</div>
+  <div class="project-card">
+    <div class="project-title">Gamified learning for rural education</div>
+    <div class="project-desc">An interactive web platform designed to make education accessible and engaging for rural students using gamification techniques. Features include progress tracking, achievement badges, and offline-first design to support low-connectivity environments.</div>
+    <div class="tag-row">
+      <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Bootstrap</span>
+    </div>
+  </div>
+  <div class="project-card">
+    <div class="project-title">Developer portfolio</div>
+    <div class="project-desc">A personal portfolio website showcasing skills, projects, and contact information. Built with a dark navy theme, smooth scroll animations, and fully responsive design for mobile and desktop viewing.</div>
+    <div class="tag-row">
+      <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive</span><span class="tag">GitLab CI/CD</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="popup-anim">
+  <div class="sec-title">Get in touch</div>
+  <div class="sec-heading">Contact</div>
+  <div class="contact-grid">
+
+    <div class="contact-card" id="c-email" onclick="handleTap('c-email','mailto:marpallyramakrishna6@gmail.com')">
+      <div class="contact-icon-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      </div>
+      <div class="contact-label">Email</div>
+      <div class="contact-detail" id="d-c-email">
+        <div class="contact-val">marpallyramakrishna6@gmail.com</div>
+        <div class="contact-hint">tap again to open →</div>
+      </div>
+    </div>
+
+    <div class="contact-card" id="c-li" onclick="handleTap('c-li','https://www.linkedin.com/in/ramakrishna-marpalli-in/')">
+      <div class="contact-icon-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-detail" id="d-c-li">
+        <div class="contact-val">ramakrishna-marpalli-in</div>
+        <div class="contact-hint">tap again to open →</div>
+      </div>
+    </div>
+
+    <div class="contact-card" id="c-gh" onclick="handleTap('c-gh','https://github.com/thekrish5656')">
+      <div class="contact-icon-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </div>
+      <div class="contact-label">GitHub</div>
+      <div class="contact-detail" id="d-c-gh">
+        <div class="contact-val">github.com/thekrish5656</div>
+        <div class="contact-hint">tap again to open →</div>
+      </div>
+    </div>
+
+    <div class="contact-card" id="c-ph" onclick="handleTap('c-ph','tel:+919121448615')">
+      <div class="contact-icon-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div class="contact-label">Phone</div>
+      <div class="contact-detail" id="d-c-ph">
+        <div class="contact-val">+91 9121448615</div>
+        <div class="contact-hint">tap again to call →</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>Built with passion by Marpalli Ramakrishna &nbsp;&middot;&nbsp; 2025</footer>
+
+<script>
+function goTo(id){
+  var el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+var state={};
+
+function handleTap(cardId,link){
+  var card=document.getElementById(cardId);
+  var detail=document.getElementById('d-'+cardId);
+
+  if(state[cardId]==='open'){
+    if(link.startsWith('mailto')||link.startsWith('tel')){
+      window.location.href=link;
+    } else {
+      window.open(link,'_blank');
+    }
+    return;
+  }
+
+  document.querySelectorAll('.contact-card').forEach(function(c){ c.classList.remove('open'); });
+  document.querySelectorAll('.contact-detail').forEach(function(d){ d.classList.remove('show'); });
+  Object.keys(state).forEach(function(k){ state[k]='closed'; });
+
+  card.classList.add('open');
+  detail.classList.add('show');
+  state[cardId]='open';
+}
+
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.15});
+document.querySelectorAll('.popup-anim').forEach(function(el){ observer.observe(el); });
+</script>
+</body>
+</html>
